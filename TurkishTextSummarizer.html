@@ -27,8 +27,8 @@
 
 
 		<!-- Background Video & Dark Overlay -->
-		<video autoplay muted loop playsinline webkit-playsinline id="video-background">
-		<source src="images/coding-background.mp4" type="video/mp4">
+		<video autoplay muted loop playsinline webkit-playsinline poster="images/coding-background.png" id="video-background">
+		<source type="video/mp4">
 		</video>
 		
 		<img src="images/coding-background.png" id="video-fallback" alt="background" />
@@ -307,6 +307,32 @@
 				}, observerOptions);
 
 				videos.forEach(video => observer.observe(video));
+				});
+			</script>
+
+			<script>
+				// This script switches between desktop and mobile version of the background video 
+				document.addEventListener("DOMContentLoaded", function () {
+					const video = document.getElementById("video-background");
+					const fallback = document.getElementById("video-fallback");
+					const isMobile = window.innerWidth <= 768;
+
+					const source = document.createElement("source");
+					source.src = isMobile ? "images/coding-background-mobile.mp4" : "images/coding-background.mp4";
+					source.type = "video/mp4";
+
+					video.appendChild(source);
+					video.load();
+
+					video.play().then(function () {
+					// Video is playing: ensure it is visible and hide the static fallback image
+					video.style.display = "block";
+					if (fallback) fallback.style.display = "none";
+					}).catch(function () {
+					// Autoplay blocked (e.g. iPhone Low Power Mode): keep showing fallback image
+					video.style.display = "none";
+					if (fallback) fallback.style.display = "block";
+					});
 				});
 			</script>
 
